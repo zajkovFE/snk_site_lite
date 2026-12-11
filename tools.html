@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Инструменты · СНК Психиатрии</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { darkMode: 'class', theme: { extend: { colors: { darkBg: '#0B132B', darkCard: '#1C2541' }, fontFamily: { sans: ['Inter', 'sans-serif'] } } } };
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  body { font-family: 'Inter', sans-serif; transition: background-color .3s, color .3s; }
+  html:not(.dark):not(.bio) body { background-color: #F8FAFC !important; color: #0F172A !important; }
+  html:not(.dark):not(.bio) .bg-darkBg { background-color: #FFFFFF !important; }
+  html:not(.dark):not(.bio) .bg-darkCard { background-color: #FFFFFF !important; border-color: #E2E8F0 !important; box-shadow: 0 4px 6px -1px rgba(0,0,0,.05); }
+  html:not(.dark):not(.bio) .text-white { color: #0F172A !important; }
+  html:not(.dark):not(.bio) .text-slate-300, html:not(.dark):not(.bio) .text-slate-400 { color: #475569 !important; }
+  html:not(.dark):not(.bio) .border-slate-800 { border-color: #E2E8F0 !important; }
+  html.bio body { background-color: #131C18 !important; color: #E2E8F0 !important; }
+  html.bio .bg-darkBg { background-color: #131C18 !important; }
+  html.bio .bg-darkCard { background-color: #1B2621 !important; border-color: #27352E !important; }
+  html.bio .text-white { color: #F3F4F6 !important; }
+  html.bio .text-slate-300, html.bio .text-slate-400 { color: #9CA3AF !important; }
+  html.bio .border-slate-800 { border-color: #27352E !important; }
+  .neural-bg { background-image: radial-gradient(rgba(13,148,136,.15) 1px, transparent 0); background-size: 28px 28px; }
+  .tool-card { transition: transform .2s, border-color .2s; }
+  .tool-card:hover { transform: translateY(-3px); border-color: #0D9488 !important; }
+</style>
+</head>
+<body class="bg-darkBg text-slate-100 min-h-screen neural-bg">
+<header class="sticky top-0 z-40 bg-darkBg/90 backdrop-blur-md border-b border-slate-800">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold"><i class="fa-solid fa-arrow-left"></i> На сайт СНК</a>
+    <button id="themeBtn" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700/50" title="Сменить тему"><i id="themeIcon" class="fa-solid fa-sun text-lg"></i></button>
+  </div>
+</header>
+<main class="max-w-6xl mx-auto px-4 py-10 space-y-8">
+  <div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Инструменты СНК</h1>
+    <p class="text-slate-400 text-sm mt-2 max-w-2xl">Рабочие инструменты исследователя: оформление научных работ, анализ связей в литературе и клиническая практика. Все работают в браузере, данные хранятся у вас.</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <a href="sciencetools.html" class="tool-card bg-darkCard border border-slate-800 rounded-3xl p-6 space-y-3 block">
+      <div class="w-12 h-12 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center text-xl"><i class="fa-solid fa-file-pen"></i></div>
+      <h2 class="text-lg font-bold text-white">Конструктор научных работ</h2>
+      <p class="text-sm text-slate-400">Тезисы, статьи и обзоры по шаблонам вузов и журналов: аннотации на нескольких языках, подбор УДК, список литературы по Vancouver, экспорт в Word. Русский, English, Кыргызча.</p>
+      <span class="text-xs font-bold text-teal-400">Открыть <i class="fa-solid fa-arrow-right ml-1"></i></span>
+    </a>
+    <a href="graph.html" class="tool-card bg-darkCard border border-slate-800 rounded-3xl p-6 space-y-3 block">
+      <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl"><i class="fa-solid fa-diagram-project"></i></div>
+      <h2 class="text-lg font-bold text-white">Анализатор научных графов</h2>
+      <p class="text-sm text-slate-400">Загрузите список публикаций (JSON или BibTeX) и посмотрите, как они связаны: цитирования, общие авторы и темы. Метрики центральности и PDF-отчёт.</p>
+      <span class="text-xs font-bold text-indigo-400">Открыть <i class="fa-solid fa-arrow-right ml-1"></i></span>
+    </a>
+    <a href="simulator.html" class="tool-card bg-darkCard border border-slate-800 rounded-3xl p-6 space-y-3 block">
+      <div class="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center text-xl"><i class="fa-solid fa-user-doctor"></i></div>
+      <h2 class="text-lg font-bold text-white">Виртуальный пациент</h2>
+      <p class="text-sm text-slate-400">Тренажёр клинического интервью: диалог с пациентом, история болезни и разбор действий студента.</p>
+      <span class="text-xs font-bold text-violet-400">Открыть <i class="fa-solid fa-arrow-right ml-1"></i></span>
+    </a>
+  </div>
+</main>
+<script>
+  const html = document.documentElement, icon = document.getElementById('themeIcon');
+  function paint() {
+    const th = localStorage.getItem('theme') || 'dark';
+    html.classList.remove('dark', 'bio');
+    if (th === 'dark') html.classList.add('dark'); else if (th === 'bio') html.classList.add('bio');
+    icon.className = th === 'dark' ? 'fa-solid fa-sun text-lg text-amber-400' : (th === 'bio' ? 'fa-solid fa-leaf text-lg text-emerald-400' : 'fa-solid fa-moon text-lg text-indigo-600');
+  }
+  document.getElementById('themeBtn').onclick = () => {
+    const th = localStorage.getItem('theme') || 'dark';
+    localStorage.setItem('theme', th === 'dark' ? 'light' : (th === 'light' ? 'bio' : 'dark'));
+    paint();
+  };
+  paint();
+</script>
+</body>
+</html>
