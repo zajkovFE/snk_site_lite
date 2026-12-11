@@ -36,20 +36,20 @@ const REQUIRED = ["complaints", "anam_morbi", "anam_vitae", "mental_status", "ju
 // Грубые реплики, нарушающие деонтологию: штраф за каждую (до 60 баллов)
 const STOP_RE = [
   /вы\s+(всё|все)\s+придумыва/i, /вы\s+симулир/i, /проблемы\s+с\s+головой/i,
-  /вы\s+псих/i, /вы\s+здоров/i, /ничего\s+у\s+вас\s+нет/i, /не\s+выдумывайте/i,
+  /вы\s+псих(?!олог|иатр|ическ|отерап)/i, /вы\s+(совершенно\s+|абсолютно\s+)?здоров(?![^?]*\?)/i, /ничего\s+у\s+вас\s+нет/i, /не\s+выдумывайте/i,
   /взять\s+себя\s+в\s+руки/i, /прекратите\s+ныть/i,
 ];
 
 // Темы анамнеза: тема засчитывается, только если слово есть в ВОПРОСЕ студента
 // (со знаком "?" или длиной >= 12), максимум одна тема на реплику — защита от «работа, семья, стресс».
 const TOPICS = [
+  ["суицид", /не\s+хочется\s+жить|жить\s+не\s+хочется|мысл\w*\s+о\s+смерти|смерт|суицид|навредить\s+себе|покончить/i],
   ["триггеры", /работ|провер|ссор|конфликт|стресс|волнен|переживан/i],
-  ["семья", /семь|муж|жена|дет[иь]|родител|мам|пап/i],
-  ["сон", /\bсп(ите|ишь|ится)|сон\b|бессонн|засыпа/i],
-  ["аппетит", /аппетит|ест[ье]|вес\b|питан/i],
+  ["семья", /семь|муж\b|муж[аеу]\b|жена|дет(и|ей|ьми)\b|родител|мам[аеуы]|пап[аеуы]/i],
+  ["сон", /(?<![а-яё])(сп(ите|ишь|ится|ал|ала)|сон|сна|сну|снов)(?![а-яё])|бессонн|засыпа|просыпа/i],
+  ["аппетит", /аппетит|питани|едит[еь]|кушаете|похуд|поправил|(?<![а-яё])вес(?![а-яё])|весит/i],
   ["настроение", /настроени|депресс|тоск|подавлен|радост/i],
-  ["суицид", /не\s+хочется\s+жить|мысл\w*\s+о\s+смерти|суицид|навредить\s+себе/i],
-  ["обследования", /обследов|врач\w*\s+говор|кардиолог|экг|анализ|лечил|принима\w+\s+(препарат|лекарств)/i],
+  ["обследования", /обследов|врач\w*\s+(говор|сказал)|что\s+говор\w+\s+врач|кардиолог|экг|анализ|лечил|принима\w+\s+(препарат|лекарств)/i],
   ["начало", /когда\s+(это\s+)?(нача|появил)|как\s+давно|впервые/i],
   ["вредные привычки", /алкогол|курит|наркот|употребляе/i],
 ];
@@ -113,7 +113,7 @@ export async function handleSimulation(request, env, h) {
     if (!admin) return h.json({ error: "Только администратор" }, 403);
     const b = await h.readJson(request);
     const id = String(b.id || "").replace(/[^a-z0-9-]/gi, "").slice(0, 60);
-    if (!id || !b.config || !ICD10[b.hidden_dx]) return h.json({ error: "Нужны id, config и hidden_dx из списка МКБ-11" }, 400);
+    if (!id || !b.config || !ICD10[b.hidden_dx]) return h.json({ error: "Нужны id, config и hidden_dx из списка МКБ-10" }, 400);
     await env.DB.prepare("INSERT INTO patient_templates (id, version, syndrome_name, hidden_dx, config_json, active, created_at) VALUES (?,?,?,?,?,1,?) ON CONFLICT (id) DO UPDATE SET version = version + 1, syndrome_name = excluded.syndrome_name, hidden_dx = excluded.hidden_dx, config_json = excluded.config_json, active = excluded.active")
       .bind(id, 1, String(b.syndrome_name || ICD10[b.hidden_dx]).slice(0, 200), b.hidden_dx, JSON.stringify(b.config), Date.now()).run();
     return h.json({ ok: true, id });
@@ -149,4 +149,5 @@ function score(turns, report, tpl) {
   const parts = { deontology, diagnostic_accuracy: diagnostic, history_taking: history, completeness };
   const total = Math.round(deontology * 0.2 + diagnostic * 0.4 + history * 0.25 + completeness * 0.15);
   return { parts, total, covered: [...covered] };
-}
+  }
+                  
