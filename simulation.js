@@ -149,5 +149,4 @@ function score(turns, report, tpl) {
   const parts = { deontology, diagnostic_accuracy: diagnostic, history_taking: history, completeness };
   const total = Math.round(deontology * 0.2 + diagnostic * 0.4 + history * 0.25 + completeness * 0.15);
   return { parts, total, covered: [...covered] };
-  }
-                  
+}
